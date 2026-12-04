@@ -20,4 +20,13 @@
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.6.250402001" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.1742" />
   </ItemGroup>
+  <ItemGroup>
+    <BrainFiles Include="..\..\brain\**\*.py"
+                Exclude="..\..\brain\tests\**\*;..\..\brain\**\__pycache__\**\*" />
+  </ItemGroup>
+  <Target Name="CopyBrainToOutput" AfterTargets="Build">
+    <Copy SourceFiles="@(BrainFiles)"
+          DestinationFiles="@(BrainFiles->'$(OutDir)brain\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+  </Target>
 </Project>

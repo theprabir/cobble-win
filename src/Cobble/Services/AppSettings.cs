@@ -12,6 +12,9 @@ public sealed class SettingsData
     /// <summary>Base URL for a local model server (Ollama, LM Studio, llama.cpp).</summary>
     public string LocalServerUrl { get; set; } = AppSettings.DefaultServerUrl;
 
+    /// <summary>Optional model name. Empty means "use the first model the server lists".</summary>
+    public string LocalModel { get; set; } = "";
+
     /// <summary>Global shortcut id from <see cref="Hotkeys.Choices"/>.</summary>
     public string Hotkey { get; set; } = Hotkeys.DefaultHotkey;
 
@@ -98,6 +101,11 @@ public static class AppSettings
         if (!IsValidServerUrl(data.LocalServerUrl))
         {
             data.LocalServerUrl = DefaultServerUrl;
+        }
+        data.LocalModel = (data.LocalModel ?? string.Empty).Trim();
+        if (data.LocalModel.Length > 200)
+        {
+            data.LocalModel = data.LocalModel[..200];
         }
         if (!Hotkeys.Choices.Any(c => c.Id == data.Hotkey))
         {

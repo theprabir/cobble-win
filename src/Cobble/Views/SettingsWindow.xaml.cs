@@ -14,8 +14,8 @@ public sealed partial class SettingsWindow : Window
     {
         InitializeComponent();
         Title = "Cobble settings";
-        AppWindow.Resize(new Windows.Graphics.SizeInt32(600, 620));
-        WindowPlacement.Center(AppWindow, 600, 620);
+        AppWindow.Resize(new Windows.Graphics.SizeInt32(600, 680));
+        WindowPlacement.Center(AppWindow, 600, 680);
         LoadFromSettings();
     }
 
@@ -26,6 +26,7 @@ public sealed partial class SettingsWindow : Window
         SelectTag(ClientBox, settings.Client);
         SelectTag(HotkeyBox, settings.Hotkey);
         LocalServerBox.Text = settings.LocalServerUrl;
+        LocalModelBox.Text = settings.LocalModel;
         KeepOnTopSwitch.IsOn = settings.KeepOnTop;
         _loading = false;
     }
@@ -111,6 +112,40 @@ public sealed partial class SettingsWindow : Window
             return;
         }
         AppSettings.Current.LocalServerUrl = url;
+        SaveOrReport();
+    }
+
+    private void LocalModelBox_LostFocus(object sender, RoutedEventArgs e) => CommitLocalModel();
+
+    private void LocalModelBox_KeyDown(object sender, KeyRoutedEventArgs e)
+    {
+        if (e.Key == VirtualKey.Enter)
+        {
+            CommitLocalModel();
+            e.Handled = true;
+        }
+    }
+
+    private void CommitLocalModel()
+    {
+        if (_loading)
+        {
+            return;
+        }
+
+        var model = LocalModelBox.Text.Trim();
+        if (model.Length > 200)
+        {
+            ShowError("A model name must be 200 characters or fewer.");
+            LocalModelBox.Text = AppSettings.Current.LocalModel;
+            return;
+        }
+        LocalModelBox.Text = model;
+        if (model == AppSettings.Current.LocalModel)
+        {
+            return;
+        }
+        AppSettings.Current.LocalModel = model;
         SaveOrReport();
     }
 

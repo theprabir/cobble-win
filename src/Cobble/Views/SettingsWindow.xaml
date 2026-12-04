@@ -28,6 +28,11 @@
                          LostFocus="LocalServerBox_LostFocus" KeyDown="LocalServerBox_KeyDown"
                          AutomationProperties.Name="Local server address"
                          AutomationProperties.HelpText="Used when the local model server is selected. Press Enter to save." />
+                <TextBox x:Name="LocalModelBox" Header="Model name (optional)"
+                         PlaceholderText="llama3.2 — leave empty to ask the server"
+                         LostFocus="LocalModelBox_LostFocus" KeyDown="LocalModelBox_KeyDown"
+                         AutomationProperties.Name="Local model name"
+                         AutomationProperties.HelpText="The model to use on the local server. Leave empty to use the server's first model. Press Enter to save." />
             </StackPanel>
 
             <StackPanel Spacing="8">
