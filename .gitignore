@@ -1,0 +1,28 @@
+# Build output
+bin/
+obj/
+*.user
+*.suo
+.vs/
+TestResults/
+*.binlog
+*.msix
+*.appx
+AppPackages/
+
+# Local runtime state (never commit credentials or user data)
+.env
+.env.*
+!.env.example
+settings.json
+*.log
+*.pem
+*.key
+*.pfx
+*.p12
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/

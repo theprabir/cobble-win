@@ -1,0 +1,74 @@
+<Window
+    x:Class="Cobble.Views.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Cobble.Views">
+
+    <Grid x:Name="Root" Padding="16" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Header: name, live status, and window controls -->
+        <Grid ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Spacing="2">
+                <TextBlock Text="Cobble" Style="{StaticResource SubtitleTextBlockStyle}"
+                           AutomationProperties.HeadingLevel="Level1" />
+                <TextBlock x:Name="StatusText" Text="Ready. Type a request below."
+                           Style="{StaticResource CaptionTextBlockStyle}"
+                           AutomationProperties.LiveSetting="Polite" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Top">
+                <Button x:Name="SettingsButton" Click="SettingsButton_Click"
+                        AutomationProperties.Name="Settings" ToolTipService.ToolTip="Settings (Ctrl+,)">
+                    <FontIcon Glyph="&#xE713;" FontSize="14" />
+                </Button>
+                <Button x:Name="HideButton" Click="HideButton_Click"
+                        AutomationProperties.Name="Hide box" ToolTipService.ToolTip="Hide box (Esc)">
+                    <FontIcon Glyph="&#xE921;" FontSize="14" />
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <!-- Conversation -->
+        <ScrollViewer x:Name="ThreadScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                      AutomationProperties.Name="Conversation" AutomationProperties.LandmarkType="Custom">
+            <StackPanel x:Name="Thread" Spacing="10" />
+        </ScrollViewer>
+
+        <!-- Composer -->
+        <Grid Grid.Row="2" ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="AskBox" PlaceholderText="Ask Cobble anything. Press Enter to send."
+                     AutomationProperties.Name="Ask Cobble"
+                     AutomationProperties.HelpText="Type a request. Press Enter to send, Shift+Enter for a new line."
+                     KeyDown="AskBox_KeyDown" AcceptsReturn="True" TextWrapping="Wrap"
+                     MaxHeight="120" />
+            <Button x:Name="MicButton" Grid.Column="1" Click="MicButton_Click" VerticalAlignment="Bottom"
+                    AutomationProperties.Name="Dictate"
+                    ToolTipService.ToolTip="Dictate (hold Ctrl+Alt+Space)">
+                <FontIcon Glyph="&#xE720;" />
+            </Button>
+            <Button x:Name="SendButton" Grid.Column="2" Click="SendButton_Click" VerticalAlignment="Bottom"
+                    Style="{StaticResource AccentButtonStyle}"
+                    AutomationProperties.Name="Send" ToolTipService.ToolTip="Send (Enter)">
+                <FontIcon Glyph="&#xE724;" />
+            </Button>
+        </Grid>
+
+        <!-- Footer: current AI client -->
+        <TextBlock x:Name="FooterText" Grid.Row="3" Style="{StaticResource CaptionTextBlockStyle}"
+                   Opacity="0.7" AutomationProperties.Name="Current AI client" />
+    </Grid>
+</Window>
