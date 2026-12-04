@@ -32,7 +32,7 @@ Settings are stored in `%APPDATA%\Cobble\settings.json`. Logs are written to `%L
 
 ## Credits
 
-- **Atticus for macOS** by **SaarthurR**, MIT License. Cobble began as a port of this project, and its design, assistant logic, and prompts come from it. Source: https://github.com/SaarthurR/atticus-mac
+- **atticus-mac** by **SaarthurR**, MIT License. Cobble began as a port of this project, and its design, assistant logic, and prompts come from it. Source: https://github.com/SaarthurR/atticus-mac
 - **Hussain**, copyright holder of the additional MIT license included with the original Atticus project (see `LICENSE-Plip`).
 
 Cobble's Windows-specific code is MIT licensed (see `LICENSE`).

@@ -8,6 +8,9 @@
             <TextBlock Text="Settings" Style="{StaticResource TitleTextBlockStyle}"
                        AutomationProperties.HeadingLevel="Level1" />
 
+            <InfoBar x:Name="ErrorBar" Severity="Error" IsOpen="False" IsClosable="True"
+                     Title="Cobble could not apply that change" />
+
             <StackPanel Spacing="8">
                 <TextBlock Text="AI client" Style="{StaticResource SubtitleTextBlockStyle}"
                            AutomationProperties.HeadingLevel="Level2" />
@@ -22,19 +25,30 @@
                 </ComboBox>
                 <TextBox x:Name="LocalServerBox" Header="Local server address"
                          PlaceholderText="http://localhost:11434"
-                         LostFocus="LocalServerBox_LostFocus"
+                         LostFocus="LocalServerBox_LostFocus" KeyDown="LocalServerBox_KeyDown"
                          AutomationProperties.Name="Local server address"
-                         AutomationProperties.HelpText="Used when the local model server is selected." />
+                         AutomationProperties.HelpText="Used when the local model server is selected. Press Enter to save." />
             </StackPanel>
 
             <StackPanel Spacing="8">
-                <TextBlock Text="Box and input" Style="{StaticResource SubtitleTextBlockStyle}"
+                <TextBlock Text="Box and shortcut" Style="{StaticResource SubtitleTextBlockStyle}"
                            AutomationProperties.HeadingLevel="Level2" />
+                <ComboBox x:Name="HotkeyBox" Header="Show or hide shortcut" SelectionChanged="HotkeyBox_SelectionChanged"
+                          AutomationProperties.Name="Show or hide shortcut"
+                          AutomationProperties.HelpText="The keyboard shortcut that shows or hides the box from any app.">
+                    <ComboBoxItem Content="Ctrl+Alt+Space" Tag="ctrl+alt+space" />
+                    <ComboBoxItem Content="Ctrl+Shift+Space" Tag="ctrl+shift+space" />
+                    <ComboBoxItem Content="Win+Alt+A" Tag="win+alt+a" />
+                    <ComboBoxItem Content="Hold Ctrl+Win to talk (arrives with dictation)" Tag="ctrl+win" IsEnabled="False" />
+                </ComboBox>
                 <ToggleSwitch x:Name="KeepOnTopSwitch" Header="Keep box on top of other windows"
-                              Toggled="Switch_Toggled" />
-                <ToggleSwitch x:Name="DictationSwitch" Header="Enable dictation"
-                              OffContent="Off" OnContent="On" Toggled="Switch_Toggled"
-                              AutomationProperties.HelpText="Dictation uses the microphone only while you hold the shortcut." />
+                              Toggled="KeepOnTopSwitch_Toggled" />
+            </StackPanel>
+
+            <StackPanel Spacing="8">
+                <TextBlock Text="Application" Style="{StaticResource SubtitleTextBlockStyle}"
+                           AutomationProperties.HeadingLevel="Level2" />
+                <Button Content="Quit Cobble" Click="QuitButton_Click" />
             </StackPanel>
 
             <StackPanel Spacing="8">

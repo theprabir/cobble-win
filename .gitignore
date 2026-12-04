@@ -26,3 +26,6 @@ settings.json
 Thumbs.db
 desktop.ini
 .idea/
+
+# Scratch folder for local logs, screenshots and troubleshooting (never commit)
+.scratch/

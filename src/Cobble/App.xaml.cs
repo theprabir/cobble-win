@@ -7,17 +7,39 @@ namespace Cobble;
 /// <summary>Application entry: loads settings and opens the Cobble box window.</summary>
 public partial class App : Application
 {
-    private Window? _window;
-
     public App()
     {
         InitializeComponent();
+        UnhandledException += (_, e) => Diagnostics.Log($"Unhandled error: {e.Message}{Environment.NewLine}{e.Exception}");
     }
+
+    public static App Instance => (App)Current;
+
+    public MainWindow? Box { get; private set; }
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
         AppSettings.Load();
-        _window = new MainWindow();
-        _window.Activate();
+        Box = new MainWindow();
+        Box.Activate();
+        ListenForSecondLaunch(Box);
+    }
+
+    private static void ListenForSecondLaunch(MainWindow box)
+    {
+        var listener = SingleInstance.CreateShowListener();
+        var dispatcher = box.DispatcherQueue;
+        var thread = new Thread(() =>
+        {
+            while (listener.WaitOne())
+            {
+                dispatcher.TryEnqueue(box.ShowBox);
+            }
+        })
+        {
+            IsBackground = true,
+            Name = "Cobble single-instance listener",
+        };
+        thread.Start();
     }
 }
